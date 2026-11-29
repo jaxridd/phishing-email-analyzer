@@ -1,5 +1,6 @@
 """Streamlit interface for the AI Phishing Email Analyzer."""
 
+import os
 from pathlib import Path
 
 import streamlit as st
@@ -7,8 +8,21 @@ from dotenv import load_dotenv
 
 from analyzer.parser import MAX_INPUT_BYTES, EmailParseError
 from analyzer.pipeline import analyze_email
+from analyzer.report import defang, to_json, to_markdown
 
 load_dotenv()  # reads GEMINI_API_KEY from .env when running locally
+
+
+def load_cloud_secret() -> None:
+    """On Streamlit Cloud, copy the API key from the app's secrets into the environment."""
+    try:
+        if "GEMINI_API_KEY" in st.secrets and not os.getenv("GEMINI_API_KEY"):
+            os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass  # no secrets file locally, which is fine
+
+
+load_cloud_secret()
 
 SAMPLES_DIR = Path(__file__).parent / "samples"
 SAMPLE_FILES = {
@@ -32,13 +46,6 @@ def read_upload(uploaded_file) -> str:
     if len(data) > MAX_INPUT_BYTES:
         raise EmailParseError("The uploaded file is larger than the 1 MB limit.")
     return data.decode("utf-8", errors="replace")
-
-
-def defang(text: str) -> str:
-    """Make URLs unclickable (http -> hxxp), a common practice when sharing suspicious links."""
-    return (text.replace("http://", "hxxp://")
-                .replace("https://", "hxxps://")
-                .replace("www.", "www[.]"))
 
 
 def show_verdict(result) -> None:
@@ -115,10 +122,15 @@ if st.button("Analyze", type="primary"):
     try:
         raw = read_upload(uploaded) if uploaded else st.session_state.raw_email
         with st.spinner("Analyzing..."):
-            email, result = analyze_email(raw, use_ai=use_ai)
+            # Results are saved in session state so they stay on screen when a download button is clicked.
+            st.session_state.analysis = analyze_email(raw, use_ai=use_ai)
     except EmailParseError as exc:
+        st.session_state.pop("analysis", None)
         st.error(str(exc))
         st.stop()
+
+if "analysis" in st.session_state:
+    email, result = st.session_state.analysis
 
     show_verdict(result)
 
@@ -126,11 +138,20 @@ if st.button("Analyze", type="primary"):
     with left:
         show_findings(result.findings)
     with right:
-        if use_ai:
+        if result.ai_explanation:
             st.subheader("AI explanation" if result.ai_available else "Summary")
             st.markdown(defang(result.ai_explanation))
 
     show_email_details(email)
+
+    st.subheader("Download report")
+    md_col, json_col = st.columns(2)
+    md_col.download_button("Markdown report (.md)", to_markdown(email, result),
+                           file_name="phishing_report.md", mime="text/markdown",
+                           use_container_width=True)
+    json_col.download_button("JSON report (.json)", to_json(email, result),
+                             file_name="phishing_report.json", mime="application/json",
+                             use_container_width=True)
 
 st.divider()
 st.caption("Rules decide the verdict. AI only explains it. Do not paste emails containing sensitive personal data.")
