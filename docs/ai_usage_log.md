@@ -182,3 +182,22 @@ During browser testing, found that suspicious URLs and email addresses in the fi
 
 **Result:**
 The app works end to end. The phishing sample is rated High risk with 11 findings, and the legitimate sample is rated Low with a score of 0. All 44 tests passed.
+
+---
+
+## Entry 10: Live AI Testing and Report Export
+
+**Date:** November 28, 2026
+**Phase:** Testing and implementation
+
+**Prompt:**
+> Validated AI explanation.
+
+**AI response (summary):**
+Generated `report.py` with Markdown and JSON report export. The Markdown report defangs URLs (http to hxxp) so it is safe to paste into a help desk ticket, while the JSON report keeps exact data for use by other security tools and leaves out the email body for privacy. Updated `app.py` with download buttons, saved results in session state so they stay visible after downloading, and added a loader for the API key in Streamlit Cloud secrets. Moved the defang function into the report module so the interface and reports share one copy. Also generated 5 pytest tests.
+
+**My modifications:**
+Tested the live Gemini connection with my API key using the phishing sample and confirmed the AI explanation followed the system instructions: it explained the existing findings, did not change the verdict, and did not include full URLs. Then verified that the downloaded reports matched the on-screen results.
+
+**Result:**
+Live AI explanations confirmed working. Report export complete with 49 passing tests.
