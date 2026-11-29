@@ -42,7 +42,10 @@ def explain_findings(email: ParsedEmail, result: AnalysisResult) -> tuple[str, b
     try:
         text = call_gemini(build_prompt(email, result), api_key)
     except Exception as exc:  # network errors, invalid keys, rate limits, and so on
-        return build_fallback(result, f"AI explanation unavailable ({type(exc).__name__})."), False
+        # Include the HTTP status code when there is one (for example 429) to make problems easier to diagnose.
+        code = getattr(exc, "code", None)
+        detail = f"{type(exc).__name__} {code}" if code else type(exc).__name__
+        return build_fallback(result, f"AI explanation unavailable ({detail})."), False
 
     if not text or not text.strip():
         return build_fallback(result, "AI explanation unavailable: the AI returned an empty response."), False

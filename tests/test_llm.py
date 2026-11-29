@@ -44,3 +44,18 @@ def test_prompt_marks_email_as_untrusted_and_limits_length():
     assert "SPF failed." in prompt
     body_line = next(line for line in prompt.splitlines() if line.startswith("Body:"))
     assert len(body_line) <= len("Body: ") + llm.MAX_EXCERPT_CHARS
+
+
+def test_api_error_shows_status_code(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
+
+    class FakeClientError(Exception):
+        code = 429
+
+    def rate_limited(prompt, api_key):
+        raise FakeClientError("quota exceeded")
+
+    monkeypatch.setattr(llm, "call_gemini", rate_limited)
+    text, available = llm.explain_findings(EMAIL, RESULT)
+    assert available is False
+    assert "FakeClientError 429" in text
