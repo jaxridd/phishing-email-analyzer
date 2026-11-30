@@ -102,7 +102,7 @@ def show_email_details(email) -> None:
 
 # ---------- Page layout ----------
 
-st.title("🛡️ AI Phishing Email Analyzer")
+st.title("AI Phishing Email Analyzer")
 st.caption(
     "Paste the raw source of an email or upload an .eml file. The scanner checks headers, links, "
     "content, and attachments, then uses AI to explain the results."
