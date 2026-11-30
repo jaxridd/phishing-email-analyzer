@@ -2,7 +2,7 @@
 
 A web app that checks raw emails for phishing indicators, scores the risk, maps findings to MITRE ATT&CK, and uses Google Gemini to explain the results in plain language.
 
-**Live demo:** [LIVE_APP_URL](https://jax-phishing-analyzer.streamlit.app/)
+**Live demo:** [Phishing Analyzer](https://jax-phishing-analyzer.streamlit.app/)
 
 ![Phishing analysis result](screenshots/phishing_result.png)
 
