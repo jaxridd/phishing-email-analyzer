@@ -56,59 +56,55 @@ raw email → parser → header / link / content checks → scoring → Gemini e
 
 ### Detection Rules
 
-| Rule | What it detects | Severity | ATT&CK |
-|---|---|---|---|
-| HDR-DMARC-FAIL | Email fails the sending domain's DMARC policy | High | T1566 |
-| HDR-SPF-FAIL | Sending server not authorized for the domain | Medium | T1566 |
-| HDR-DKIM-FAIL | Invalid signature or altered message | Medium | T1566 |
-| HDR-SPF / DKIM / DMARC-MISSING, HDR-SPF-SOFTFAIL, HDR-AUTH-MISSING | Authentication results weak or missing | Low | — / T1566 |
-| HDR-REPLYTO-MISMATCH | Replies go to a different domain than the sender | Medium | T1566 |
-| HDR-RETURNPATH-MISMATCH | Bounce address on a different domain | Low | — |
-| HDR-DISPLAYNAME-BRAND | Display name uses a brand the sender doesn't belong to | High | T1656 |
-| HDR-DISPLAYNAME-EMAIL | Display name shows a different email address | High | T1656 |
-| URL-TEXT-MISMATCH | Link shows one website but goes to another | High | T1566.002 |
-| URL-PUNYCODE | Internationalized domain that can disguise lookalike characters | High | T1566.002 |
-| URL-IP-ADDRESS | Link points to a raw IP address | Medium | T1566.002 |
-| URL-SHORTENER | Shortened link hides the destination | Medium | T1566.002 |
-| URL-BRAND-LOOKALIKE | Brand name used in an unrelated domain | Medium | T1566.002 |
-| URL-NO-HTTPS | Link is not encrypted | Low | — |
-| CNT-CREDENTIAL-REQUEST | Asks for passwords, account verification, or financial details | High | T1598 |
-| CNT-URGENCY | Urgent or threatening language | Medium | T1566 |
-| ATT-DOUBLE-EXTENSION | Dangerous file disguised as a document (`invoice.pdf.exe`) | High | T1566.001 |
-| ATT-RISKY-TYPE | Executable, script, HTML, or macro-enabled attachment | High | T1566.001 |
-| ATT-ARCHIVE | Compressed archive that can hide files | Medium | T1566.001 |
+| Rule                                                               | What it detects                                                 | Severity | ATT&CK    |
+| ------------------------------------------------------------------ | --------------------------------------------------------------- | -------- | --------- |
+| HDR-DMARC-FAIL                                                     | Email fails the sending domain's DMARC policy                   | High     | T1566     |
+| HDR-SPF-FAIL                                                       | Sending server not authorized for the domain                    | Medium   | T1566     |
+| HDR-DKIM-FAIL                                                      | Invalid signature or altered message                            | Medium   | T1566     |
+| HDR-SPF / DKIM / DMARC-MISSING, HDR-SPF-SOFTFAIL, HDR-AUTH-MISSING | Authentication results weak or missing                          | Low      | — / T1566 |
+| HDR-REPLYTO-MISMATCH                                               | Replies go to a different domain than the sender                | Medium   | T1566     |
+| HDR-RETURNPATH-MISMATCH                                            | Bounce address on a different domain                            | Low      | —         |
+| HDR-DISPLAYNAME-BRAND                                              | Display name uses a brand the sender doesn't belong to          | High     | T1656     |
+| HDR-DISPLAYNAME-EMAIL                                              | Display name shows a different email address                    | High     | T1656     |
+| URL-TEXT-MISMATCH                                                  | Link shows one website but goes to another                      | High     | T1566.002 |
+| URL-PUNYCODE                                                       | Internationalized domain that can disguise lookalike characters | High     | T1566.002 |
+| URL-IP-ADDRESS                                                     | Link points to a raw IP address                                 | Medium   | T1566.002 |
+| URL-SHORTENER                                                      | Shortened link hides the destination                            | Medium   | T1566.002 |
+| URL-BRAND-LOOKALIKE                                                | Brand name used in an unrelated domain                          | Medium   | T1566.002 |
+| URL-NO-HTTPS                                                       | Link is not encrypted                                           | Low      | —         |
+| CNT-CREDENTIAL-REQUEST                                             | Asks for passwords, account verification, or financial details  | High     | T1598     |
+| CNT-URGENCY                                                        | Urgent or threatening language                                  | Medium   | T1566     |
+| ATT-DOUBLE-EXTENSION                                               | Dangerous file disguised as a document (`invoice.pdf.exe`)      | High     | T1566.001 |
+| ATT-RISKY-TYPE                                                     | Executable, script, HTML, or macro-enabled attachment           | High     | T1566.001 |
+| ATT-ARCHIVE                                                        | Compressed archive that can hide files                          | Medium   | T1566.001 |
 
 ---
 
 ## Screenshots
 
-| Home page | Phishing result |
-|---|---|
+| Home page                          | Phishing result                                     |
+| ---------------------------------- | --------------------------------------------------- |
 | ![Home page](screenshots/home.png) | ![Phishing result](screenshots/phishing_result.png) |
 
-| AI explanation | Legitimate email result |
-|---|---|
+| AI explanation                                    | Legitimate email result                                 |
+| ------------------------------------------------- | ------------------------------------------------------- |
 | ![AI explanation](screenshots/ai_explanation.png) | ![Legitimate result](screenshots/legitimate_result.png) |
-
-| Markdown report | Test results |
-|---|---|
-| ![Markdown report](screenshots/report.png) | ![Tests passing](screenshots/tests.png) |
 
 ---
 
 ## Technologies
 
-| Area | Technology |
-|---|---|
-| Language | Python 3.11 |
-| Interface | Streamlit |
-| Email parsing | Python `email` standard library |
-| HTML parsing | BeautifulSoup |
-| AI | Google Gemini API (`google-genai`) |
-| Configuration | python-dotenv |
-| Testing | pytest (49 tests) |
-| Deployment | Streamlit Community Cloud |
-| AI development assistant | Claude |
+| Area                     | Technology                         |
+| ------------------------ | ---------------------------------- |
+| Language                 | Python 3.11                        |
+| Interface                | Streamlit                          |
+| Email parsing            | Python `email` standard library    |
+| HTML parsing             | BeautifulSoup                      |
+| AI                       | Google Gemini API (`google-genai`) |
+| Configuration            | python-dotenv                      |
+| Testing                  | pytest (49 tests)                  |
+| Deployment               | Streamlit Community Cloud          |
+| AI development assistant | Claude                             |
 
 ---
 
